@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# data and generated artefacts (reproducible from the pipeline)
+data/raw/*
+data/processed/*
+models/*
+reports/*
+!**/.gitkeep
+!reports/metrics.json
+!reports/RESULTS.md
+!reports/preprocessing_validation.csv
+.claude/

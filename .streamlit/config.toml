@@ -1,0 +1,36 @@
+# Two themes: Streamlit follows the visitor's system setting by default; the "Light mode / Dark mode" button in
+# each page header switches both Streamlit's widgets and the app's own charts and cards.
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+
+[theme.dark]
+primaryColor = "#22d3ee"            # cyan accent for controls (not a data colour)
+backgroundColor = "#0a0f1e"         # page plane (navy)
+secondaryBackgroundColor = "#141b2d" # card / widget surface - the dark chart palette is validated against it
+textColor = "#e6e9f2"
+borderColor = "#24304a"
+
+[theme.dark.sidebar]
+backgroundColor = "#0d1426"
+secondaryBackgroundColor = "#141b2d"
+borderColor = "#1d2740"
+
+[theme.light]
+primaryColor = "#0891b2"            # darker cyan so active controls keep contrast on white
+backgroundColor = "#f3f6fb"         # page plane (cool off-white)
+secondaryBackgroundColor = "#e8edf5" # widget fill; cards and charts sit on white (#ffffff, the validated surface)
+textColor = "#0f172a"
+borderColor = "#d3dbe7"
+
+[theme.light.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef2f8"
+borderColor = "#e2e8f0"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

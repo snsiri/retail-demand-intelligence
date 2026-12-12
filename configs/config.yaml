@@ -1,0 +1,94 @@
+# Retail Intelligence — central configuration.
+# Every script and the dashboard read this file, so experiments are reproducible
+# from (code version, config, data hash), which are all recorded in each run's metadata.
+
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+  reports_dir: reports
+  database: data/processed/retail.db
+
+data:
+  # auto      -> use the UCI file if it exists in data/raw, otherwise generate synthetic data
+  # uci       -> require the UCI Online Retail II file
+  # synthetic -> always generate synthetic data (same schema as UCI)
+  source: auto
+  uci_filenames: [online_retail_II.xlsx, online_retail_II.csv]
+  synthetic:
+    n_customers: 4500
+    n_products: 450
+    n_invoices: 22000
+    start: "2009-12-01"
+    end: "2011-12-09"
+
+cleaning:
+  # Genuine products in Online Retail II use 5 digits + optional letter suffix (e.g. 85123A).
+  # Codes such as POST, M, DOT, BANK CHARGES, AMAZONFEE are fees/adjustments, not demand.
+  product_code_pattern: '^\d{5}[A-Z]{0,2}$'
+  # Lines above this quantile of quantity are treated as data-entry errors / one-off bulk orders.
+  quantity_upper_quantile: 0.9995
+
+categories:
+  # Online Retail II has no product category, so we derive one from keywords in the description.
+  # First match wins; unmatched products fall into "Other".
+  Christmas & Seasonal: [CHRISTMAS, XMAS, ADVENT, SNOWFLAKE, REINDEER, SANTA, EASTER]
+  Bags & Storage: [BAG, BOX, TIN, BASKET, STORAGE, JAR, CASE]
+  Kitchen & Dining: [MUG, CUP, PLATE, BOWL, TEA, CAKE, BAKING, LUNCH, NAPKIN, CUTLERY, JUG, CAKESTAND, TEACUP, SAUCER,
+                     SNACK, SCALES, TEAPOT, APRON, OVEN, KITCHEN, PANTRY]
+  Candles & Lighting: [CANDLE, LIGHT, LANTERN, T-LIGHT, HOLDER, LAMP]
+  Home Decor: [FRAME, SIGN, CLOCK, MIRROR, CUSHION, DOORMAT, HEART, WALL, DECORATION, ORNAMENT, HANGING, CABINET,
+               DRAWER, CHEST, MEMOBOARD, BLACKBOARD, RACK, HOOK, BLOCK, WARMER, UMBRELLA, FAN, VASE]
+  Stationery & Gifts: [CARD, WRAP, PAPER, NOTEBOOK, PEN, PENCIL, STICKER, GIFT, RIBBON, BUNTING, PARTY, BIRTHDAY,
+                       BALLOON, CONFETTI, CRAFT]
+  Garden & Outdoor: [GARDEN, PARASOL, WATERING, PLANT, BIRD, FLOWER]
+  Toys & Kids: [TOY, CHILDREN, DOLL, GAME, SPACEBOY, DOLLY, CHILDS, PLAYHOUSE]
+
+segmentation:
+  k_range: [3, 8]          # interpretable range; k=2 usually wins silhouette but is useless for marketing
+  silhouette_sample: 5000
+  n_init: 10
+
+basket:                    # market-basket analysis ("bought together")
+  top_n_products: 500      # most frequently ordered products considered
+  min_pair_orders: 20      # a pair must co-occur in at least this many orders
+
+forecasting:
+  top_n_skus: 50           # forecast the SKUs that generate the most revenue
+  horizon: 4               # weeks ahead
+  test_weeks: 26           # rolling-origin backtest window (also the inventory simulation window)
+  retrain_every: 4         # ML models are re-trained every N weeks inside the backtest
+  min_history_weeks: 16
+  lags: [1, 2, 3, 4, 8, 12]
+  rolling_windows: [4, 8, 12]
+  # Chosen on a validation window (the 26 weeks before the test window), not on the test window:
+  scale: expanding          # expanding (lifetime mean, stable for seasonal SKUs) | rolling (12-week mean)
+  target_transform: log1p   # log1p (robust, median-like - matches WAPE) | none
+  historical_average_window: 12
+  ets_fit_window: 78
+  models: [naive, historical_average, seasonal_naive, ets, ridge, random_forest, xgboost_lags_only, xgboost]
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 5
+    max_features: 0.5
+  xgboost:
+    n_estimators: 400
+    learning_rate: 0.04
+    max_depth: 5
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    reg_lambda: 1.0
+
+inventory:
+  # Periodic-review order-up-to policy, lost sales, simulated on the backtest weeks.
+  lead_time_weeks: 1
+  review_period_weeks: 1
+  service_level: 0.95      # target cycle service level -> safety factor z
+  holding_rate_weekly: 0.005   # holding cost per week as a fraction of unit price (~26%/year)
+  margin_rate: 0.40            # lost margin per unit of unmet demand, as a fraction of unit price
+  min_order_qty: 12            # wholesale minimum order quantity
+  max_cover_weeks: 10          # storage constraint: stock capped at N weeks of average (52-week) demand
+  min_errors_for_sigma: 4      # until a model has this many observed errors, use demand volatility

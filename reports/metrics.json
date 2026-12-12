@@ -1,0 +1,304 @@
+{
+  "config_hash": "7acfcb65fc505514",
+  "git_commit": null,
+  "data": {
+    "source": "uci_online_retail_ii",
+    "raw_rows": 1067371,
+    "clean_rows": 1002755,
+    "data_hash": "0c75d840fd729d83",
+    "retention": {
+      "repeat_customer_rate": 0.7231822070145424,
+      "active_last_90d_share": 0.4928999144568007,
+      "avg_orders_per_customer": 6.24311377245509,
+      "month1_retention_avg": 0.21011232148828055,
+      "month3_retention_avg": 0.21772864861031052,
+      "guest_revenue_share": 0.13499221383318077
+    }
+  },
+  "segmentation": {
+    "k": 4,
+    "silhouette": 0.3677137208721732,
+    "davies_bouldin": 0.9267429516817711,
+    "ari_vs_rfm_rules": 0.44381238461530853,
+    "n_customers": 5845,
+    "segments": [
+      {
+        "segment": "Champions",
+        "customers": 1198,
+        "revenue_share": 0.7373535755500139
+      },
+      {
+        "segment": "At Risk",
+        "customers": 1444,
+        "revenue_share": 0.16251938535192995
+      },
+      {
+        "segment": "New / Promising",
+        "customers": 1251,
+        "revenue_share": 0.06250410843184875
+      },
+      {
+        "segment": "Needs Attention",
+        "customers": 1952,
+        "revenue_share": 0.03762293066620738
+      }
+    ]
+  },
+  "run_id": "20261203T233307Z",
+  "forecasting": {
+    "best_model": "ets",
+    "table": [
+      {
+        "model": "ets",
+        "MAE": 134.7967,
+        "RMSE": 250.2936,
+        "WAPE": 0.5026,
+        "Bias": -0.1127,
+        "n": 4900.0,
+        "family": "statistical"
+      },
+      {
+        "model": "ridge",
+        "MAE": 138.456,
+        "RMSE": 263.3857,
+        "WAPE": 0.5163,
+        "Bias": -0.1421,
+        "n": 4900.0,
+        "family": "linear"
+      },
+      {
+        "model": "xgboost_lags_only",
+        "MAE": 139.5351,
+        "RMSE": 274.374,
+        "WAPE": 0.5203,
+        "Bias": -0.1774,
+        "n": 4900.0,
+        "family": "ml"
+      },
+      {
+        "model": "random_forest",
+        "MAE": 139.8236,
+        "RMSE": 264.4421,
+        "WAPE": 0.5214,
+        "Bias": -0.1253,
+        "n": 4900.0,
+        "family": "ml"
+      },
+      {
+        "model": "historical_average",
+        "MAE": 141.6383,
+        "RMSE": 266.7441,
+        "WAPE": 0.5282,
+        "Bias": -0.1791,
+        "n": 4900.0,
+        "family": "baseline"
+      },
+      {
+        "model": "xgboost",
+        "MAE": 142.223,
+        "RMSE": 274.3881,
+        "WAPE": 0.5303,
+        "Bias": -0.0965,
+        "n": 4900.0,
+        "family": "ml"
+      },
+      {
+        "model": "naive",
+        "MAE": 159.5545,
+        "RMSE": 279.4919,
+        "WAPE": 0.595,
+        "Bias": -0.0684,
+        "n": 4900.0,
+        "family": "baseline"
+      },
+      {
+        "model": "seasonal_naive",
+        "MAE": 197.2692,
+        "RMSE": 351.1349,
+        "WAPE": 0.7356,
+        "Bias": 0.1392,
+        "n": 4900.0,
+        "family": "baseline"
+      }
+    ],
+    "dm_tests": [
+      {
+        "model": "ets",
+        "vs": "historical_average",
+        "dm_stat": -2.591825182391537,
+        "p_value": 0.01571544563824536
+      },
+      {
+        "model": "ridge",
+        "vs": "historical_average",
+        "dm_stat": -1.4244408123653252,
+        "p_value": 0.1666829221764038
+      },
+      {
+        "model": "xgboost_lags_only",
+        "vs": "historical_average",
+        "dm_stat": -0.6712199877474029,
+        "p_value": 0.5082353557212018
+      },
+      {
+        "model": "random_forest",
+        "vs": "historical_average",
+        "dm_stat": -0.49716259108012195,
+        "p_value": 0.6234186598767193
+      },
+      {
+        "model": "xgboost",
+        "vs": "historical_average",
+        "dm_stat": -0.12091845054399847,
+        "p_value": 0.9047222488433583
+      },
+      {
+        "model": "naive",
+        "vs": "historical_average",
+        "dm_stat": 2.2051851879928686,
+        "p_value": 0.0368608551206724
+      },
+      {
+        "model": "seasonal_naive",
+        "vs": "historical_average",
+        "dm_stat": 6.452344612670064,
+        "p_value": 9.326108163668502e-07
+      }
+    ],
+    "n_skus": 50,
+    "n_weeks": 105,
+    "test_weeks": 26
+  },
+  "inventory": {
+    "best_policy_model": "naive",
+    "table": [
+      {
+        "model": "perfect_foresight",
+        "fill_rate": 0.9366,
+        "stockout_rate": 0.0213,
+        "lost_units": 21672.0,
+        "avg_inventory_units": 1981.8077,
+        "avg_inventory_value": 8250.7415,
+        "weeks_of_cover": 0.1508,
+        "holding_cost": 1072.5964,
+        "stockout_cost": 19522.132,
+        "total_cost": 20594.7284,
+        "n_orders": 1123,
+        "family": "benchmark"
+      },
+      {
+        "model": "naive",
+        "fill_rate": 0.8999,
+        "stockout_rate": 0.0695,
+        "lost_units": 34205.0,
+        "avg_inventory_units": 29017.1923,
+        "avg_inventory_value": 99102.7135,
+        "weeks_of_cover": 2.2087,
+        "holding_cost": 12883.3528,
+        "stockout_cost": 33954.244,
+        "total_cost": 46837.5968,
+        "n_orders": 749,
+        "family": "baseline"
+      },
+      {
+        "model": "seasonal_naive",
+        "fill_rate": 0.8927,
+        "stockout_rate": 0.0829,
+        "lost_units": 36656.0,
+        "avg_inventory_units": 24737.4615,
+        "avg_inventory_value": 85208.985,
+        "weeks_of_cover": 1.8829,
+        "holding_cost": 11077.168,
+        "stockout_cost": 38299.084,
+        "total_cost": 49376.2521,
+        "n_orders": 901,
+        "family": "baseline"
+      },
+      {
+        "model": "ridge",
+        "fill_rate": 0.8753,
+        "stockout_rate": 0.0995,
+        "lost_units": 42592.0,
+        "avg_inventory_units": 19007.8846,
+        "avg_inventory_value": 67722.0419,
+        "weeks_of_cover": 1.4468,
+        "holding_cost": 8803.8654,
+        "stockout_cost": 44158.792,
+        "total_cost": 52962.6574,
+        "n_orders": 945,
+        "family": "linear"
+      },
+      {
+        "model": "xgboost",
+        "fill_rate": 0.8732,
+        "stockout_rate": 0.1106,
+        "lost_units": 43327.0,
+        "avg_inventory_units": 18097.8462,
+        "avg_inventory_value": 65673.7208,
+        "weeks_of_cover": 1.3775,
+        "holding_cost": 8537.5837,
+        "stockout_cost": 45418.816,
+        "total_cost": 53956.3997,
+        "n_orders": 988,
+        "family": "ml"
+      },
+      {
+        "model": "xgboost_lags_only",
+        "fill_rate": 0.8701,
+        "stockout_rate": 0.109,
+        "lost_units": 44369.0,
+        "avg_inventory_units": 18280.5,
+        "avg_inventory_value": 64771.9519,
+        "weeks_of_cover": 1.3914,
+        "holding_cost": 8420.3538,
+        "stockout_cost": 45719.54,
+        "total_cost": 54139.8938,
+        "n_orders": 980,
+        "family": "ml"
+      },
+      {
+        "model": "ets",
+        "fill_rate": 0.8692,
+        "stockout_rate": 0.1185,
+        "lost_units": 44664.0,
+        "avg_inventory_units": 18227.1154,
+        "avg_inventory_value": 64118.0358,
+        "weeks_of_cover": 1.3874,
+        "holding_cost": 8335.3446,
+        "stockout_cost": 46744.94,
+        "total_cost": 55080.2846,
+        "n_orders": 1031,
+        "family": "statistical"
+      },
+      {
+        "model": "random_forest",
+        "fill_rate": 0.8671,
+        "stockout_rate": 0.124,
+        "lost_units": 45397.0,
+        "avg_inventory_units": 17606.4615,
+        "avg_inventory_value": 62822.0308,
+        "weeks_of_cover": 1.3401,
+        "holding_cost": 8166.864,
+        "stockout_cost": 47019.428,
+        "total_cost": 55186.292,
+        "n_orders": 1007,
+        "family": "ml"
+      },
+      {
+        "model": "historical_average",
+        "fill_rate": 0.8589,
+        "stockout_rate": 0.1319,
+        "lost_units": 48183.0,
+        "avg_inventory_units": 16810.3846,
+        "avg_inventory_value": 60080.4835,
+        "weeks_of_cover": 1.2795,
+        "holding_cost": 7810.4628,
+        "stockout_cost": 50703.64,
+        "total_cost": 58514.1029,
+        "n_orders": 1095,
+        "family": "baseline"
+      }
+    ],
+    "cost_saving_vs_historical_average": 0.1995502884139323
+  }
+}

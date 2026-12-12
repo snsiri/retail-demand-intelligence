@@ -1,0 +1,14 @@
+[project]
+name = "retail-intelligence"
+version = "0.1.0"
+description = "Retail sales intelligence, customer segmentation, demand forecasting and inventory simulation"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
